@@ -1,7 +1,7 @@
 package com.example.zwigato.model;
 
 
-import jakarta.persistence.Entity;
+import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
@@ -11,4 +11,20 @@ import lombok.*;
 @NoArgsConstructor
 @Builder
 public class Address {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+
+    @Column
+    private String houseNo;
+
+    @Column
+    private int pincode;
+
+    @Column
+    private String city;
+
+    @Column
+    private String state;
 }
