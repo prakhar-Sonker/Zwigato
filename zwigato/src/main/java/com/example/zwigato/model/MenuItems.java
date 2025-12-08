@@ -2,8 +2,11 @@ package com.example.zwigato.model;
 
 
 import com.example.zwigato.utility.enums.FoodCategory;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.List;
 
 @Entity
 @Getter
@@ -30,4 +33,13 @@ public class MenuItems {
     @Column
     @Enumerated(EnumType.STRING)
     private FoodCategory category;
+
+//    relationship
+    @OneToMany(mappedBy = "menuItems")
+    @JsonIgnore
+    List<OrderItems> orderItems;
+
+    @ManyToMany
+    @JoinTable
+    private List<Restaurant> restaurants;
 }

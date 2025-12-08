@@ -2,8 +2,11 @@ package com.example.zwigato.model;
 
 
 import com.example.zwigato.utility.enums.Gender;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.*;
+
+import java.util.List;
 
 @Entity
 @Getter
@@ -28,4 +31,12 @@ public class Customer {
     private Gender gender;
 
 //    relationship will be here
+    @OneToMany(cascade = CascadeType.ALL)
+    @JoinColumn(name = "customer_id")
+    private List<Address> addressList;
+
+    @OneToMany(mappedBy = "customer", cascade = CascadeType.ALL)
+    @JsonIgnore
+    private List<OrderEntity> orders;
+
 }

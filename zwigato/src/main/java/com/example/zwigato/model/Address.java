@@ -27,4 +27,7 @@ public class Address {
 
     @Column
     private String state;
+
+//    relationships
+
 }
